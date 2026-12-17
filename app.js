@@ -18,6 +18,11 @@
   let currentTicket = loadSavedTicket();
   let countdownTimer = null;
   let toastTimer = null;
+  let isPreviewOrEmbed = false;
+  let analyticsEnabled = false;
+  let analyticsReady = false;
+  let analyticsQueue = [];
+  let regOpenTracked = false;
 
   // Referencias DOM
   const els = {
@@ -116,6 +121,7 @@
     renderGuides(guidesVisible);
     renderSavedTicketState();
     bindEvents();
+    initAnalytics();
     registerServiceWorker();
   }
 
@@ -181,7 +187,12 @@
     const params = new URLSearchParams(window.location.search);
 
     if (params.get('embed') === '1') {
+      isPreviewOrEmbed = true;
       document.body.classList.add('is-embedded');
+    }
+
+    if (params.get('preview') === '1') {
+      isPreviewOrEmbed = true;
     }
 
     if (!CFG.PERMITIR_PREVIEW) return;
@@ -291,6 +302,11 @@
     els.regTreeArrow.textContent = open ? '▼' : '▶';
     els.regTreeBadge.textContent = open ? 'Ocultar' : 'Abrir';
     updateTreeHint();
+
+    if (open && !regOpenTracked) {
+      regOpenTracked = true;
+      trackEvent('abrir-registro', 'Abrir formulario de registro');
+    }
 
     if (open && shouldScroll) {
       els.registroSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -428,10 +444,12 @@
     const bodyText = lines.join('\n');
 
     if (channel === 'whatsapp') {
+      trackEvent('enviar-whatsapp', 'Solicitud enviada por WhatsApp');
       const waUrl = 'https://wa.me/' + CFG.CONTACTO.whatsappNumero + '?text=' + encodeURIComponent(bodyText);
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       showToast('Se ha abierto WhatsApp. Recuerda guardar también tu boleto como imagen PNG.');
     } else {
+      trackEvent('enviar-email', 'Solicitud enviada por Email');
       const subject = 'Invitación Jornada Jumisa × Mapei (' + code + ') — ' + name;
       const mailUrl =
         'mailto:' +
@@ -564,6 +582,7 @@
     link.click();
     document.body.removeChild(link);
 
+    trackEvent('descargar-boleto-png', 'Boleto descargado como imagen PNG');
     showToast('Imagen guardada: ' + fileName);
   }
 
@@ -631,6 +650,7 @@
       URL.revokeObjectURL(url);
     }, 1000);
 
+    trackEvent('guardar-calendario', 'Evento guardado en calendario (.ics)');
     showToast('Archivo de calendario descargado (.ics).');
   }
 
@@ -646,7 +666,7 @@
         '<p><strong>Responsable del tratamiento:</strong> ' + LEGAL.razonSocial + ', CIF ' + LEGAL.cif + ', con domicilio en ' + LEGAL.domicilio + '. Correo electrónico: <strong>' + LEGAL.emailDerechos + '</strong>. Tel.: ' + LEGAL.telefono + '. Mapei actúa exclusivamente como colaborador técnico de la jornada formativa.</p>' +
         '<p><strong>Finalidad:</strong> Gestionar la invitación y confirmación de asistencia a la jornada técnica práctica del ' + EVENTO.fechaTexto + ', así como administrar la participación en el sorteo presencial del kit promocional.</p>' +
         '<p><strong>Legitimación:</strong> Consentimiento expreso del interesado mediante la casilla habilitada antes del envío voluntario de sus datos por WhatsApp o correo electrónico (Art. 6.1.a RGPD).</p>' +
-        '<p><strong>Almacenamiento y cookies:</strong> Esta aplicación no almacena datos personales en servidores externos de terceros ni utiliza cookies analíticas o publicitarias. Los datos se conservarán únicamente durante la organización, celebración de la jornada y gestión del sorteo.</p>' +
+        '<p><strong>Almacenamiento y cookies:</strong> Esta aplicación no almacena datos personales en servidores externos de terceros ni utiliza cookies analíticas o publicitarias. Emplea únicamente medición agregada y anónima sin cookies (GoatCounter) para conocer el alcance de la convocatoria, sin recopilar datos personales ni realizar seguimiento entre sitios web. Los datos remitidos voluntariamente se conservarán solo durante la organización, celebración de la jornada y gestión del sorteo.</p>' +
         '<p><strong>Derechos:</strong> Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <strong>' + LEGAL.emailDerechos + '</strong>. Puede consultar la política completa en <a href="' + LEGAL.urlPolitica + '" target="_blank" rel="noopener noreferrer">' + LEGAL.urlPolitica + '</a>.</p>';
     } else if (type === 'sorteo') {
       els.modalTitle.textContent = 'Bases del Sorteo';
@@ -728,10 +748,13 @@
       handleSend('email');
     });
 
-    // Descargar PNG / Copiar código / Calendario ICS
+    // Descargar PNG / Copiar código / Calendario ICS / Maps
     els.btnDownloadPng.addEventListener('click', downloadTicketPng);
     els.btnCopyCode.addEventListener('click', copyTicketCode);
     els.btnDownloadIcs.addEventListener('click', downloadIcsCalendar);
+    els.eventMapsLink.addEventListener('click', function () {
+      trackEvent('abrir-maps', 'Abrir ubicación en Google Maps');
+    });
 
     // Modales legales
     document.querySelectorAll('[data-modal]').forEach(function (btn) {
@@ -759,6 +782,75 @@
     toastTimer = window.setTimeout(function () {
       els.toast.classList.add('is-hidden');
     }, 3400);
+  }
+
+  /* ------------------------------------------------------------------------
+     10. ANALÍTICA ANÓNIMA SIN COOKIES (GOATCOUNTER)
+     ------------------------------------------------------------------------ */
+  function shouldTrackAnalytics() {
+    const cfgA = CFG.ANALITICA;
+    if (!cfgA || !cfgA.goatcounterEndpoint) return false;
+    if (cfgA.excluirPreviewYLocal) {
+      if (isPreviewOrEmbed) return false;
+      if (window.location.protocol === 'file:') return false;
+    }
+    return true;
+  }
+
+  function initAnalytics() {
+    if (!shouldTrackAnalytics()) return;
+    analyticsEnabled = true;
+
+    // Evita conteo duplicado automático para registrar la ruta exacta por lanzamiento
+    window.goatcounter = window.goatcounter || {};
+    window.goatcounter.no_onload = true;
+
+    // Encola la vista inicial diferenciada por lanzamiento
+    enqueueAnalytics({
+      path: '/lanzamiento-' + activePhase,
+      title: 'Lanzamiento ' + activePhase + ' — ' + CFG.EVENTO.titulo,
+      event: false
+    });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.setAttribute('data-goatcounter', CFG.ANALITICA.goatcounterEndpoint);
+    script.onload = function () {
+      analyticsReady = true;
+      flushAnalyticsQueue();
+    };
+    document.head.appendChild(script);
+  }
+
+  function enqueueAnalytics(payload) {
+    if (!analyticsEnabled) return;
+    if (analyticsReady && window.goatcounter && typeof window.goatcounter.count === 'function') {
+      try {
+        window.goatcounter.count(payload);
+      } catch (e) {}
+    } else {
+      analyticsQueue.push(payload);
+    }
+  }
+
+  function flushAnalyticsQueue() {
+    if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+    while (analyticsQueue.length > 0) {
+      const item = analyticsQueue.shift();
+      try {
+        window.goatcounter.count(item);
+      } catch (e) {}
+    }
+  }
+
+  function trackEvent(actionSlug, title) {
+    if (!analyticsEnabled) return;
+    enqueueAnalytics({
+      path: 'lanzamiento-' + activePhase + '/' + actionSlug,
+      title: title + ' (Lanzamiento ' + activePhase + ')',
+      event: true
+    });
   }
 
   function registerServiceWorker() {

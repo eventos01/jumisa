@@ -75,5 +75,12 @@ window.APP_CONFIG = {
     emailDerechos: "jumisa@jumisa.com",
     telefono: "91 543 23 25 / 659 998 999",
     urlPolitica: "https://jumisa.com/politica-de-privacidad/"
+  },
+
+  // Analítica anónima sin cookies (GoatCounter — compatible LOPD/RGPD sin banner de cookies)
+  ANALITICA: {
+    goatcounterEndpoint: "https://jumisa.goatcounter.com/count",
+    // Excluye visitas locales (file:///) y vistas de revisión MKT (?preview=1 / ?embed=1)
+    excluirPreviewYLocal: true
   }
 };

@@ -1,5 +1,5 @@
 /* Service Worker ligero para caché básica offline (sin prompts intrusivos) */
-const CACHE_NAME = 'jumisa-mapei-2027-v3';
+const CACHE_NAME = 'jumisa-mapei-2027-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
