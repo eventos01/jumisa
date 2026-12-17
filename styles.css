@@ -1,0 +1,1123 @@
+/* ==========================================================================
+   HOJA DE ESTILOS PRINCIPAL — JORNADA TÉCNICA JUMISA × MAPEI
+   Identidad visual editable por Marketing de Jumisa desde :root
+   ========================================================================== */
+
+:root {
+  /* Paleta corporativa Jumisa */
+  --color-primario: #c61616;
+  --color-primario-oscuro: #9e1111;
+  --color-primario-suave: #fef2f2;
+  --color-grafito: #171717;
+  --color-grafito-suave: #262626;
+
+  /* Paleta Mapei (solo acento secundario / marca colaboradora) */
+  --color-mapei: #006bb6;
+
+  /* Superficies y textos */
+  --color-fondo-pagina: #f5f5f5;
+  --color-tarjeta: #ffffff;
+  --color-borde: #e5e5e5;
+  --color-texto: #171717;
+  --color-texto-secundario: #525252;
+  --color-texto-suave: #737373;
+
+  /* Acciones */
+  --color-whatsapp: #059669;
+  --color-whatsapp-hover: #047857;
+
+  /* Tipografía y radios */
+  --fuente-principal: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radio-tarjeta: 16px;
+  --radio-boton: 12px;
+  --ancho-maximo: 480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fuente-principal);
+  background-color: #ebebeb;
+  color: var(--color-texto);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Contenedor principal centrado mobile-first */
+.app-shell {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--color-fondo-pagina);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-embedded {
+  background-color: var(--color-fondo-pagina);
+}
+
+body.is-embedded .app-shell {
+  box-shadow: none;
+  max-width: 100%;
+}
+
+/* Barra discreta de vista previa (solo visible con ?preview=1) */
+.preview-bar {
+  display: none;
+  background-color: var(--color-grafito);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--color-primario);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.preview-bar.is-visible {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preview-bar__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fca5a5;
+}
+
+.preview-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preview-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.preview-btn.is-active {
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+/* Guías de diseño para Marketing Jumisa (?guias=1) */
+.zone-tag {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #fee2e2;
+  color: var(--color-primario);
+  border: 1px solid #fecaca;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.hero .zone-tag {
+  background: #ffffff;
+  color: var(--color-primario);
+  border-color: #ffffff;
+}
+
+body.show-guides .zone-tag {
+  display: inline-flex;
+}
+
+body.show-guides .zone-block {
+  outline: 2px dashed var(--color-primario);
+  outline-offset: -2px;
+}
+
+/* ==========================================================================
+   ZONA 1: CABECERA CO-BRANDING
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-tarjeta);
+  border-bottom: 1px solid var(--color-borde);
+  padding: 16px 20px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-logo--mapei {
+  height: 28px;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 26px;
+  background-color: #d4d4d4;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ZONA 2: HERO PRINCIPAL
+   ========================================================================== */
+.hero {
+  position: relative;
+  background: linear-gradient(145deg, var(--color-primario) 0%, var(--color-primario-oscuro) 55%, var(--color-grafito) 100%);
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding: 26px 20px 28px;
+  overflow: hidden;
+}
+
+.hero.has-bg-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(198, 22, 22, 0.88) 0%, rgba(23, 23, 23, 0.88) 100%);
+  z-index: 0;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-grafito);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+.hero-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #ef4444;
+  flex-shrink: 0;
+}
+
+.hero__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.hero__subtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fee2e2;
+}
+
+.hero__desc {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.93);
+}
+
+/* Cuenta atrás (solo Lanzamiento 2) */
+.countdown-box {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.countdown-box__title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fecaca;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.countdown-item {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+
+.countdown-item__num {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.countdown-item__lbl {
+  font-size: 11px;
+  color: #fee2e2;
+  margin-top: 2px;
+}
+
+.hero__cta-wrap {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-hero {
+  width: 100%;
+  border: none;
+  border-radius: var(--radio-boton);
+  background-color: #ffffff;
+  color: var(--color-primario);
+  font-size: 15px;
+  font-weight: 800;
+  padding: 14px 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-hero:hover {
+  background-color: #fafafa;
+  transform: translateY(-1px);
+}
+
+.btn-hero:active {
+  transform: translateY(0);
+}
+
+.hero__cta-note {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(254, 226, 226, 0.92);
+}
+
+/* ==========================================================================
+   SECCIONES GENERALES
+   ========================================================================== */
+.section {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.section--white {
+  background-color: var(--color-tarjeta);
+}
+
+.section--gray {
+  background-color: var(--color-fondo-pagina);
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primario);
+}
+
+.section-lead {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-texto-secundario);
+}
+
+/* ==========================================================================
+   ZONA 3: BENEFICIOS / ENFOQUE PRÁCTICO
+   ========================================================================== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.feature-card {
+  background-color: #fafafa;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  padding: 13px;
+}
+
+.feature-card__icon {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.feature-card__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.feature-card__text {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   ZONA 4: TARJETA DEL SORTEO
+   ========================================================================== */
+.raffle-card {
+  background-color: var(--color-tarjeta);
+  border: 2px solid rgba(198, 22, 22, 0.25);
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.raffle-card__header {
+  background-color: var(--color-grafito);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+}
+
+.raffle-card__title {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.raffle-card__pill {
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 14px;
+  border-radius: 999px;
+}
+
+.raffle-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.raffle-placeholder {
+  border: 2px dashed rgba(198, 22, 22, 0.35);
+  background-color: var(--color-primario-suave);
+  border-radius: 12px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.raffle-placeholder__icon {
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.raffle-placeholder__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.raffle-placeholder__sub {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+  margin-top: 3px;
+}
+
+.raffle-image {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  max-height: 220px;
+}
+
+.raffle-card__text {
+  margin: 0;
+  font-size: 13px;
+  color: #404040;
+  line-height: 1.55;
+}
+
+.code-chip {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--color-primario);
+  background: #f5f5f5;
+  border: 1px solid #d4d4d4;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   ZONA 5: CUÁNDO Y DÓNDE
+   ========================================================================== */
+.info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #fafafa;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+
+.info-card__icon {
+  font-size: 18px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.info-card__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.info-card__text {
+  font-size: 13px;
+  color: var(--color-texto-secundario);
+  margin-top: 2px;
+}
+
+.maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: var(--color-primario);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.maps-link:hover {
+  color: var(--color-primario-oscuro);
+}
+
+.calendar-action {
+  margin-top: 12px;
+}
+
+.btn-calendar {
+  width: 100%;
+  border: 1.5px solid var(--color-primario);
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 11px 14px;
+  border-radius: var(--radio-boton);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-calendar:hover {
+  background-color: #fee2e2;
+}
+
+/* ==========================================================================
+   ZONA 6: FORMULARIO PLEGABLE MODO ÁRBOL + LOPD
+   ========================================================================== */
+.tree-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--color-tarjeta);
+  border: 2px solid rgba(198, 22, 22, 0.32);
+  border-radius: 14px;
+  padding: 14px 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tree-trigger:hover {
+  border-color: var(--color-primario);
+  box-shadow: 0 4px 12px rgba(198, 22, 22, 0.08);
+}
+
+.tree-trigger__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tree-arrow {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--color-primario);
+  flex-shrink: 0;
+}
+
+.tree-trigger__title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-texto);
+  line-height: 1.25;
+}
+
+.tree-trigger__hint {
+  font-size: 12px;
+  color: var(--color-texto-suave);
+  margin-top: 2px;
+}
+
+.tree-trigger__badge {
+  flex-shrink: 0;
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.tree-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-intro {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-texto-secundario);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1px solid #d4d4d4;
+  background-color: #ffffff;
+  color: var(--color-texto);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(198, 22, 22, 0.15);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-borde);
+  cursor: pointer;
+}
+
+.consent-box input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-primario);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.consent-box__text {
+  font-size: 12px;
+  color: #404040;
+  line-height: 1.45;
+}
+
+.inline-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-primario);
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.btn-action {
+  width: 100%;
+  border: none;
+  border-radius: var(--radio-boton);
+  padding: 13px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-action:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn-whatsapp {
+  background-color: var(--color-whatsapp);
+}
+
+.btn-whatsapp:not(:disabled):hover {
+  background-color: var(--color-whatsapp-hover);
+}
+
+.btn-email {
+  background-color: var(--color-primario);
+}
+
+.btn-email:not(:disabled):hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.form-error {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primario);
+  background: var(--color-primario-suave);
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+/* Boleto generado + descarga PNG */
+.ticket-panel {
+  background-color: var(--color-grafito);
+  color: #ffffff;
+  border-radius: var(--radio-tarjeta);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.ticket-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-panel__label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fca5a5;
+}
+
+.ticket-panel__channel {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.ticket-card-inner {
+  background-color: #ffffff;
+  color: var(--color-texto);
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.ticket-card-inner__small {
+  font-size: 12px;
+  color: var(--color-texto-suave);
+}
+
+.ticket-card-inner__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--color-primario);
+  margin: 4px 0;
+}
+
+.ticket-card-inner__meta {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.btn-download-png {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.btn-download-png:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.btn-copy-code {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 11px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.btn-copy-code:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.ticket-panel__hint {
+  font-size: 12px;
+  color: #d4d4d4;
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* Recordatorio de código ya guardado en el dispositivo */
+.saved-ticket-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  border-left: 4px solid var(--color-primario);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.saved-ticket-bar__text {
+  font-size: 12px;
+  color: var(--color-texto);
+}
+
+.saved-ticket-bar__btn {
+  border: none;
+  background: var(--color-primario);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Sub-árbol LOPD plegado bajo demanda */
+.lopd-tree {
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-borde);
+  overflow: hidden;
+}
+
+.lopd-tree__btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+}
+
+.lopd-tree__btn:hover {
+  background-color: #fafafa;
+}
+
+.lopd-tree__body {
+  padding: 10px 12px 12px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA
+   ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  background-color: var(--color-grafito);
+  color: #d4d4d4;
+  padding: 24px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  height: 26px;
+  width: auto;
+}
+
+.footer-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  font-size: 12px;
+}
+
+.footer-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #d4d4d4;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-link-btn:hover {
+  color: #ffffff;
+}
+
+.footer-cif {
+  font-size: 11px;
+  color: #8a8a8a;
+}
+
+/* ==========================================================================
+   MODALES LEGALES Y TOAST
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(0, 0, 0, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 82vh;
+  background-color: #ffffff;
+  color: var(--color-texto);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-card__head {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--color-borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.modal-close {
+  border: 1px solid var(--color-borde);
+  background: #fafafa;
+  color: var(--color-texto);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-card__body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  font-size: 13px;
+  color: #404040;
+  line-height: 1.6;
+}
+
+.modal-card__body p {
+  margin: 0 0 10px;
+}
+
+.modal-card__body p:last-child {
+  margin-bottom: 0;
+}
+
+.modal-card__body a {
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  max-width: calc(100vw - 32px);
+  background-color: var(--color-grafito);
+  color: #ffffff;
+  border: 1px solid #404040;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+/* Utilidad de ocultación */
+.is-hidden {
+  display: none !important;
+}
+
+/* Ajuste para móviles muy estrechos */
+@media (max-width: 360px) {
+  .feature-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}

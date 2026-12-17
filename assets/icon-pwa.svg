@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#c61616"/>
+  <path d="M84 180 C 44 236, 56 350, 212 368 C 368 386, 444 300, 470 206 C 414 294, 326 336, 218 326 C 110 316, 78 248, 102 186 Z" fill="#ffffff"/>
+  <text x="256" y="276" text-anchor="middle" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="96" letter-spacing="4">JUMISA</text>
+  <text x="256" y="438" text-anchor="middle" fill="#fee2e2" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" letter-spacing="6">× MAPEI</text>
+</svg>

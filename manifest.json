@@ -1,0 +1,19 @@
+{
+  "name": "Jornada Técnica Jumisa × Mapei",
+  "short_name": "Jumisa × Mapei",
+  "description": "Formación práctica para instaladores en Jumisa (21 de enero de 2027). Soluciones reales para los problemas de cada día.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#c61616",
+  "lang": "es-ES",
+  "icons": [
+    {
+      "src": "assets/icon-pwa.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

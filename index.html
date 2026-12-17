@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c61616" />
+  <title>Jornada Técnica Práctica · Jumisa × Mapei</title>
+  <meta name="description" content="¿Cuánto te cuesta un fallo en obra? Formación práctica para instaladores en Jumisa (21 de enero de 2027). Soluciones reales para los problemas de cada día." />
+
+  <!-- Open Graph (previsualización atractiva al compartir el enlace por WhatsApp) -->
+  <meta property="og:title" content="Jornada Técnica para Instaladores · Jumisa × Mapei" />
+  <meta property="og:description" content="¿Cuánto te cuesta un fallo en obra? Soluciones reales para los problemas de cada día. Jueves 21 de enero de 2027 en Jumisa." />
+  <meta property="og:type" content="website" />
+
+  <!-- PWA silenciosa (sin banner intrusivo de instalación) -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon-pwa.svg" />
+
+  <!-- Tipografía corporativa Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Barra de revisión para Marketing (solo visible cuando ?preview=1 y PERMITIR_PREVIEW=true) -->
+    <aside id="previewBar" class="preview-bar" aria-label="Controles de revisión Marketing">
+      <span class="preview-bar__label">Modo revisión MKT</span>
+      <div class="preview-bar__controls">
+        <button id="prevBtnFase1" type="button" class="preview-btn">Lanzamiento 1</button>
+        <button id="prevBtnFase2" type="button" class="preview-btn">Lanzamiento 2</button>
+        <button id="prevBtnGuias" type="button" class="preview-btn">Guías diseño</button>
+      </div>
+    </aside>
+
+    <!-- ZONA 1: CABECERA CO-BRANDING -->
+    <header class="site-header zone-block">
+      <div class="zone-tag">ZONA 1 · Cabecera co-branding (Logos Jumisa + Mapei)</div>
+      <div class="brand-row">
+        <img id="logoHeaderJumisa" class="brand-logo" src="assets/logo-jumisa-rojo.png" alt="Jumisa" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <img id="logoHeaderMapei" class="brand-logo brand-logo--mapei" src="assets/logo_mapei_2.jpg" alt="Mapei" />
+      </div>
+    </header>
+
+    <main>
+      <!-- ZONA 2: HERO PRINCIPAL -->
+      <section id="heroSection" class="hero zone-block">
+        <div class="hero__content">
+          <div class="zone-tag">ZONA 2 · Portada Hero + Imagen de fondo (1080×720 px)</div>
+
+          <div class="hero-badge">
+            <span class="hero-badge__dot" aria-hidden="true"></span>
+            <span id="heroBadgeText">Próxima jornada técnica Jumisa - Mapei</span>
+          </div>
+
+          <h1 id="heroTitle" class="hero__title">¿Cuánto te cuesta un fallo en obra?</h1>
+          <p id="heroSubtitle" class="hero__subtitle">Soluciones reales para los problemas de cada día.</p>
+          <p id="heroDesc" class="hero__desc">
+            ¿Cuánto tiempo y dinero puede costar una mala elección de producto o un soporte mal preparado?
+            Hemos preparado una formación práctica para instaladores, centrada precisamente en esos problemas que aparecen en el día a día de una obra.
+          </p>
+
+          <!-- Cuenta atrás (visible solo en Lanzamiento 2) -->
+          <div id="countdownBox" class="countdown-box is-hidden">
+            <div class="countdown-box__title" id="countdownTitle">Cuenta atrás · 21 de enero de 2027 (15:30 h)</div>
+            <div class="countdown-grid">
+              <div class="countdown-item">
+                <div id="cdDays" class="countdown-item__num">--</div>
+                <div class="countdown-item__lbl">Días</div>
+              </div>
+              <div class="countdown-item">
+                <div id="cdHours" class="countdown-item__num">--</div>
+                <div class="countdown-item__lbl">Horas</div>
+              </div>
+              <div class="countdown-item">
+                <div id="cdMins" class="countdown-item__num">--</div>
+                <div class="countdown-item__lbl">Min</div>
+              </div>
+              <div class="countdown-item">
+                <div id="cdSecs" class="countdown-item__num">--</div>
+                <div class="countdown-item__lbl">Seg</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__cta-wrap">
+            <button id="heroCtaBtn" type="button" class="btn-hero">Me interesa asistir</button>
+            <div id="heroCtaNote" class="hero__cta-note">Te llevará menos de 30 segundos · Plazas limitadas</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONA 3: ENFOQUE PRÁCTICO -->
+      <section class="section section--white zone-block">
+        <div class="zone-tag">ZONA 3 · Bloques temáticos prácticos (iconos editables)</div>
+        <h2 class="section-heading">Enfoque 100% práctico de obra</h2>
+        <p class="section-lead">
+          Sin teoría innecesaria: problemas reales y soluciones contrastadas con técnicos de Mapei.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">🧱</div>
+            <div class="feature-card__title">Soportes críticos</div>
+            <div class="feature-card__text">Cómo diagnosticar y preparar antes de colocar.</div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">🎯</div>
+            <div class="feature-card__title">Elección exacta</div>
+            <div class="feature-card__text">Qué producto elegir para evitar repasos.</div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">🛠️</div>
+            <div class="feature-card__title">Demo en directo</div>
+            <div class="feature-card__text">Aplicación real y trucos de puesta en obra.</div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">💬</div>
+            <div class="feature-card__title">Tus casos</div>
+            <div class="feature-card__text">Resuelve incidencias de tus obras actuales.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ZONA 4: SORTEO DEL KIT -->
+      <section class="section section--gray zone-block">
+        <div class="zone-tag">ZONA 4 · Sorteo presencial (Imagen kit 800×500 px editable)</div>
+        <div class="raffle-card">
+          <div class="raffle-card__header">
+            <span class="raffle-card__title" id="raffleHeader">🎁 Sorteo entre asistentes</span>
+            <span class="raffle-card__pill" id="rafflePill">Premio por desvelar</span>
+          </div>
+          <div class="raffle-card__body">
+            <!-- Placeholder cuando aún no hay foto del kit -->
+            <div id="rafflePlaceholder" class="raffle-placeholder">
+              <div class="raffle-placeholder__icon" aria-hidden="true">🧰</div>
+              <div id="rafflePlaceholderTitle" class="raffle-placeholder__title">Kit Profesional (Promoción / Herramienta / Trabajo)</div>
+              <div id="rafflePlaceholderSub" class="raffle-placeholder__sub">Espacio reservado para imagen y detalle del kit Jumisa + Mapei</div>
+            </div>
+            <!-- Imagen real cuando se configure SORTEO.imagen en config.js -->
+            <img id="raffleImg" class="raffle-image is-hidden" src="" alt="Kit promocional del sorteo" />
+
+            <p id="raffleDesc" class="raffle-card__text">
+              Al apuntarte recibirás tu <strong>código personal de invitación</strong> (ej. <span class="code-chip">JUM-4829</span>), que podrás <strong>guardar como imagen en tu móvil</strong>. Al llegar a Jumisa registraremos tu código en papeleta física para el sorteo presencial.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONA 5: CUÁNDO Y DÓNDE -->
+      <section class="section section--white zone-block">
+        <div class="zone-tag">ZONA 5 · Fecha, dirección en texto y enlace Maps</div>
+        <h2 class="section-heading">Cuándo y dónde</h2>
+
+        <div class="info-stack">
+          <div class="info-card">
+            <span class="info-card__icon" aria-hidden="true">📅</span>
+            <div>
+              <div id="eventDateText" class="info-card__title">Jueves, 21 de enero de 2027</div>
+              <div id="eventTimeText" class="info-card__text">Horario: de 15:30 a 18:00 h</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-card__icon" aria-hidden="true">📍</span>
+            <div>
+              <div id="eventVenueName" class="info-card__title">Jumisa · Oficinas y Almacén</div>
+              <div id="eventAddressText" class="info-card__text">C/ Rey Pastor, 40 · 28914 Leganés (Madrid)</div>
+              <a id="eventMapsLink" class="maps-link" href="https://maps.app.goo.gl/5e2CYY8kUiby8WZcA" target="_blank" rel="noopener noreferrer">
+                Ver ubicación en Google Maps ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de calendario en Lanzamiento 2 (sin duplicar botón de Maps) -->
+        <div id="calendarActionWrap" class="calendar-action is-hidden">
+          <button id="btnDownloadIcs" type="button" class="btn-calendar">
+            📆 Guardar fecha en el calendario (21 ene 2027)
+          </button>
+        </div>
+      </section>
+
+      <!-- ZONA 6: FORMULARIO DE REGISTRO PLEGABLE MODO ÁRBOL + LOPD BAJO DEMANDA -->
+      <section id="registroSection" class="section section--gray zone-block">
+        <div class="zone-tag">ZONA 6 · Registro plegable (modo árbol) + LOPD bajo demanda</div>
+
+        <!-- Aviso si ya existe un boleto guardado en este dispositivo -->
+        <div id="savedTicketBar" class="saved-ticket-bar is-hidden">
+          <div class="saved-ticket-bar__text">
+            Ya tienes tu código guardado: <strong id="savedTicketCode">JUM-0000</strong>
+          </div>
+          <button id="btnRecoverTicket" type="button" class="saved-ticket-bar__btn">Ver / Foto</button>
+        </div>
+
+        <!-- Cabecera desplegable modo árbol -->
+        <button id="regTreeBtn" type="button" class="tree-trigger" aria-expanded="false" aria-controls="regTreeBody">
+          <span class="tree-trigger__left">
+            <span id="regTreeArrow" class="tree-arrow" aria-hidden="true">▶</span>
+            <span>
+              <span id="regTreeTitle" class="tree-trigger__title" style="display:block;">Reserva tu plaza y consigue tu código</span>
+              <span id="regTreeHint" class="tree-trigger__hint" style="display:block;">Pulsa aquí o en «Me interesa asistir» para desplegar</span>
+            </span>
+          </span>
+          <span id="regTreeBadge" class="tree-trigger__badge">Abrir</span>
+        </button>
+
+        <!-- Cuerpo colapsable del formulario -->
+        <div id="regTreeBody" class="tree-body is-hidden">
+          <p id="formIntroText" class="form-intro">
+            Te invitamos a esta jornada práctica en Jumisa. Indícanos tus datos para reservar tu invitación.
+          </p>
+
+          <form id="inviteForm" novalidate onsubmit="return false;" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="form-field">
+              <label class="form-label" for="inpName">Nombre y apellidos *</label>
+              <input id="inpName" class="form-input" type="text" autocomplete="name" placeholder="Ej.: Carlos Martínez" required />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="inpCompany">Empresa / Profesional (opcional)</label>
+              <input id="inpCompany" class="form-input" type="text" autocomplete="organization" placeholder="Ej.: Reformas Martínez S.L." />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="inpSeats">Nº de asistentes *</label>
+                <select id="inpSeats" class="form-select">
+                  <option value="1 persona">1 persona</option>
+                  <option value="2 personas">2 personas</option>
+                  <option value="3 personas">3 personas</option>
+                  <option value="4 o más personas">4 o más</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="inpStatus">Asistencia *</label>
+                <select id="inpStatus" class="form-select">
+                  <option value="Sí, asistiré">Sí, asistiré</option>
+                  <option value="Por confirmar">Por confirmar</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Mensaje de validación si falta el nombre -->
+            <div id="formError" class="form-error is-hidden" role="alert"></div>
+
+            <!-- 1º: Casilla compacta de consentimiento LOPD -->
+            <label class="consent-box">
+              <input id="chkLopd" type="checkbox" />
+              <span class="consent-box__text">
+                Acepto la
+                <button type="button" class="inline-link-btn" data-modal="privacidad">Política de Privacidad</button>
+                y las
+                <button type="button" class="inline-link-btn" data-modal="sorteo">Bases del Sorteo</button>
+                de <strong id="consentCompany">JUMISA DECOR, S.L.</strong>
+              </span>
+            </label>
+
+            <!-- 2º: BOTONES DE REGISTRO (antes del texto informativo LOPD) -->
+            <div class="action-stack">
+              <button id="btnWhatsApp" type="button" class="btn-action btn-whatsapp" disabled>
+                <span aria-hidden="true">💬</span>
+                <span id="waBtnText">Reservar por WhatsApp</span>
+              </button>
+              <button id="btnEmail" type="button" class="btn-action btn-email" disabled>
+                <span aria-hidden="true">✉️</span>
+                <span id="emailBtnText">Reservar por Email</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Boleto generado + descarga como imagen PNG -->
+          <div id="ticketPanel" class="ticket-panel is-hidden">
+            <div class="ticket-panel__top">
+              <span class="ticket-panel__label">🎟️ Tu boleto de invitación</span>
+              <span id="ticketChannelTag" class="ticket-panel__channel">Código activo</span>
+            </div>
+
+            <div class="ticket-card-inner">
+              <div class="ticket-card-inner__small">Código personal para el sorteo presencial en Jumisa</div>
+              <div id="ticketCodeDisplay" class="ticket-card-inner__code">JUM-0000</div>
+              <div id="ticketMetaDisplay" class="ticket-card-inner__meta">21 ene 2027 · 15:30 a 18:00 h · Presentar en recepción</div>
+            </div>
+
+            <button id="btnDownloadPng" type="button" class="btn-download-png">
+              📸 Guardar boleto como imagen (PNG)
+            </button>
+            <button id="btnCopyCode" type="button" class="btn-copy-code">
+              📋 Copiar código
+            </button>
+
+            <div class="ticket-panel__hint">
+              Guarda esta imagen en tu galería para no perder tu código aunque borres el historial del navegador.
+            </div>
+          </div>
+
+          <!-- 3º: TEXTO INFORMATIVO LOPD PLEGADO BAJO DEMANDA -->
+          <div class="lopd-tree">
+            <button id="lopdTreeBtn" type="button" class="lopd-tree__btn" aria-expanded="false" aria-controls="lopdTreeBody">
+              <span id="lopdTreeArrow" class="tree-arrow" aria-hidden="true">▶</span>
+              <span>Información básica sobre Protección de Datos (LOPD)</span>
+            </button>
+            <div id="lopdTreeBody" class="lopd-tree__body is-hidden">
+              <div><strong>Responsable:</strong> <span id="lopdResp">JUMISA DECOR, S.L. (CIF B-80996572 · C/ Rey Pastor, 40 – 28914, Leganés, Madrid)</span>. Colaboración técnica: Mapei.</div>
+              <div><strong>Finalidad:</strong> Gestión de invitaciones/asistencia a la jornada técnica y participación en el sorteo presencial del kit.</div>
+              <div><strong>Legitimación:</strong> Consentimiento expreso del interesado (Art. 6.1.a RGPD).</div>
+              <div><strong>Derechos:</strong> Acceso, rectificación, supresión, oposición, limitación y portabilidad en <strong id="lopdEmail">jumisa@jumisa.com</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+      <img id="logoFooterJumisa" class="footer-logo" src="assets/logo-jumisa-blanco.png" alt="Jumisa" />
+      <div class="footer-title">Jornada Técnica para Instaladores · Jumisa &amp; Mapei</div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-modal="privacidad">Política de Privacidad</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-modal="sorteo">Bases del Sorteo</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-modal="aviso">Aviso Legal</button>
+      </div>
+      <div id="footerLegalLine" class="footer-cif">JUMISA DECOR, S.L. · CIF B-80996572</div>
+    </footer>
+  </div>
+
+  <!-- MODAL LEGAL (Privacidad / Bases del Sorteo / Aviso Legal) -->
+  <div id="legalModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-card__head">
+        <h3 id="modalTitle" class="modal-card__title">Información legal</h3>
+        <button id="btnCloseModal" type="button" class="modal-close">Cerrar ✕</button>
+      </div>
+      <div id="modalBody" class="modal-card__body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
